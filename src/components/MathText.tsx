@@ -18,10 +18,9 @@ export function MathText({text,className}:Props){
   if(index+1<lines.length&&lines[index].includes('|')&&tableDivider.test(lines[index+1])){
    flushPlain();const header=cells(lines[index]);const alignments=cells(lines[index+1]).map(cell=>cell.startsWith(':')&&cell.endsWith(':')?'center':cell.endsWith(':')?'right':'left');index+=2;const rows:string[][]=[]
    while(index<lines.length&&lines[index].includes('|')&&lines[index].trim()){rows.push(cells(lines[index]));index++}
-   const renderCell=(cell:string,key:string)=><span role="cell" className="markdown-table-cell">{renderInline(cell,key)}</span>
    blocks.push(<span key={'table-'+index} className="markdown-table-scroll"><span role="table" className="markdown-table">
     <span role="rowgroup"><span role="row" className="markdown-table-row markdown-table-head">{header.map((cell,i)=><span role="columnheader" className="markdown-table-cell" style={{textAlign:alignments[i] as 'left'|'center'|'right'}} key={'head-'+i}>{renderInline(cell,'head-'+i+'-')}</span>)}</span></span>
-    <span role="rowgroup">{rows.map((row,rowIndex)=><span role="row" className="markdown-table-row" key={'row-'+rowIndex}>{header.map((_,columnIndex)=><span key={'cell-'+rowIndex+'-'+columnIndex} style={{textAlign:alignments[columnIndex] as 'left'|'center'|'right'}}>{renderCell(row[columnIndex]??'',rowIndex+'-'+columnIndex+'-')}</span>)}</span>)}</span>
+    <span role="rowgroup">{rows.map((row,rowIndex)=><span role="row" className="markdown-table-row" key={'row-'+rowIndex}>{header.map((_,columnIndex)=><span role="cell" className="markdown-table-cell" key={'cell-'+rowIndex+'-'+columnIndex} style={{textAlign:alignments[columnIndex] as 'left'|'center'|'right'}}>{renderInline(row[columnIndex]??'',rowIndex+'-'+columnIndex+'-')}</span>)}</span>)}</span>
    </span></span>)
   }else{plain.push(lines[index]);index++}
  }
