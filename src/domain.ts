@@ -124,7 +124,7 @@ export function parseImport(raw: unknown): {sections: Section[]; questions: Ques
 import extractPrompt from './prompts/extract.txt?raw'
 import generatePrompt from './prompts/generate.txt?raw'
 
-export function splitOptionText(value: string) { return value.split(/\n\s*\n/).map(option => option.trim()).filter(Boolean) }
+export function splitOptionText(value: string) { return value.split(/\n\s*--- OPTION ---\s*\n/).map(option => option.trim()).filter(Boolean) }
 
 export type AiPromptMode = 'extract' | 'generate'
 export function buildAiPrompt(sections: Section[], mode: AiPromptMode = 'generate', includeSections = true) {
