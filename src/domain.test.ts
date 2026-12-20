@@ -4,7 +4,7 @@ import { splitOptionText, buildAiPrompt, buildCombinedAiPrompts, dueForReview, e
 const a=(correct:boolean,at:string):Attempt=>({id:at,questionId:'q',at,selectedOptionIds:[],correct})
 describe('splitOptionText',()=>{
  it('keeps multiline Markdown tables inside one answer option',()=>{
-  expect(splitOptionText('First option\n\nSecond option\n| Item | Value |\n| --- | --- |\n| A | 1 |')).toEqual(['First option','Second option\n| Item | Value |\n| --- | --- |\n| A | 1 |'])
+  expect(splitOptionText('First option\n\n--- OPTION ---\n\nSecond option\n\n| Item | Value |\n| --- | --- |\n| A | 1 |')).toEqual(['First option','Second option\n\n| Item | Value |\n| --- | --- |\n| A | 1 |'])
  })
 })
 describe('mastery states',()=>{
