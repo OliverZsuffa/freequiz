@@ -66,6 +66,19 @@ describe('MathText', () => {
     expect(container.querySelector('.katex')).toBeNull()
   })
 
+  it('renders Markdown tables accessibly and keeps LaTeX inside cells', () => {
+    const { container } = render(<MathText text={'Values:\\n\\n| Item | Amount |\\n| --- | ---: |\\n| A | \\(12\\) |'} />)
+    expect(container.querySelector('[role="table"]')).toBeInTheDocument()
+    expect(container.querySelectorAll('[role="columnheader"]')).toHaveLength(2)
+    expect(container.querySelectorAll('[role="row"]')).toHaveLength(2)
+    expect(container.querySelector('.math-inline .katex')).toBeInTheDocument()
+    expect(container.textContent).toContain('Amount')
+  })
+  it('renders table text safely without interpreting HTML', () => {
+    const { container } = render(<MathText text={'| Name |\\n| --- |\\n| <img src=x onerror=alert(1)> |'} />)
+    expect(container.querySelector('img')).toBeNull()
+    expect(container.textContent).toContain('<img src=x onerror=alert(1)>')
+  })
   it('does not crash on malformed LaTeX', () => {
     expect(() => render(<MathText text={'Bad formula \\(\\notacommand{'} />)).not.toThrow()
     expect(document.querySelector('.math-inline')).toBeInTheDocument()
