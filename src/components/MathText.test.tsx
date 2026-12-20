@@ -67,7 +67,7 @@ describe('MathText', () => {
   })
 
   it('renders Markdown tables accessibly and keeps LaTeX inside cells', () => {
-    const { container } = render(<MathText text={'Values:\\n\\n| Item | Amount |\\n| --- | ---: |\\n| A | \\(12\\) |'} />)
+    const { container } = render(<MathText text={['Values:', '', '| Item | Amount |', '| --- | ---: |', '| A | \\(12\\) |'].join('\n')} />)
     expect(container.querySelector('[role="table"]')).toBeInTheDocument()
     expect(container.querySelectorAll('[role="columnheader"]')).toHaveLength(2)
     expect(container.querySelectorAll('[role="row"]')).toHaveLength(2)
@@ -75,7 +75,7 @@ describe('MathText', () => {
     expect(container.textContent).toContain('Amount')
   })
   it('renders table text safely without interpreting HTML', () => {
-    const { container } = render(<MathText text={'| Name |\\n| --- |\\n| <img src=x onerror=alert(1)> |'} />)
+    const { container } = render(<MathText text={['| Name |', '| --- |', '| <img src=x onerror=alert(1)> |'].join('\n')} />)
     expect(container.querySelector('img')).toBeNull()
     expect(container.textContent).toContain('<img src=x onerror=alert(1)>')
   })
