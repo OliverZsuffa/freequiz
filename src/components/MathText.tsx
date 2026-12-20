@@ -12,8 +12,8 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
  return parts.map((part,i)=>typeof part==='string'?<span key={keyPrefix+'text-'+i}>{part}</span>:part)
 }
 export function MathText({text,className}:Props){
- const lines=text.split('\n'),blocks:ReactNode[]=[];let plain:string[]=[],index=0
- const flushPlain=()=>{if(!plain.length)return;blocks.push(<span key={'plain-'+index++} className="markdown-text">{renderInline(plain.join('\n'),'inline-'+index+'-')}</span>);plain=[]}
+ const lines=text.split('\n'),blocks:ReactNode[]=[];let plain:string[]=[],index=0,plainBlockIndex=0
+ const flushPlain=()=>{if(!plain.length)return;blocks.push(<span key={'plain-'+plainBlockIndex++} className="markdown-text">{renderInline(plain.join('\n'),'inline-'+index+'-')}</span>);plain=[]}
  while(index<lines.length){
   if(index+1<lines.length&&lines[index].includes('|')&&tableDivider.test(lines[index+1])){
    flushPlain();const header=cells(lines[index]);const alignments=cells(lines[index+1]).map(cell=>cell.startsWith(':')&&cell.endsWith(':')?'center':cell.endsWith(':')?'right':'left');index+=2;const rows:string[][]=[]
