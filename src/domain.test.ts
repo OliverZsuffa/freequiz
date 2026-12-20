@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { splitOptionText, buildAiPrompt, buildCombinedAiPrompts, dueForReview, exportQuestions, isCorrect, masteryFor, selectRandom, parseBackup, parseImport, demoProfile, type Attempt } from './domain'
+import { joinOptionText, splitOptionText, buildAiPrompt, buildCombinedAiPrompts, dueForReview, exportQuestions, isCorrect, masteryFor, selectRandom, parseBackup, parseImport, demoProfile, type Attempt } from './domain'
 const a=(correct:boolean,at:string):Attempt=>({id:at,questionId:'q',at,selectedOptionIds:[],correct})
 describe('splitOptionText',()=>{
  it('keeps multiline Markdown tables inside one answer option',()=>{
-  expect(splitOptionText('First option\n\n--- OPTION ---\n\nSecond option\n\n| Item | Value |\n| --- | --- |\n| A | 1 |')).toEqual(['First option','Second option\n\n| Item | Value |\n| --- | --- |\n| A | 1 |'])
+  const options=['First option','Second option\n\n| Item | Value |\n| --- | --- |\n| A | 1 |']
+  expect(splitOptionText(joinOptionText(options))).toEqual(options)
+ })
+ it('preserves legacy answer text containing the former fixed separator',()=>{
+  const legacy='This is literal text\n\n--- OPTION ---\n\nthat belongs to one answer option.'
+  expect(splitOptionText(joinOptionText([legacy,'Another option']))).toEqual([legacy,'Another option'])
  })
 })
 describe('mastery states',()=>{
