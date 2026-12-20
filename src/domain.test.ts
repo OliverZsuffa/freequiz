@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { buildAiPrompt, buildCombinedAiPrompts, dueForReview, exportQuestions, isCorrect, masteryFor, selectRandom, parseBackup, parseImport, demoProfile, type Attempt } from './domain'
+import { splitOptionText, buildAiPrompt, buildCombinedAiPrompts, dueForReview, exportQuestions, isCorrect, masteryFor, selectRandom, parseBackup, parseImport, demoProfile, type Attempt } from './domain'
 const a=(correct:boolean,at:string):Attempt=>({id:at,questionId:'q',at,selectedOptionIds:[],correct})
+describe('splitOptionText',()=>{
+ it('keeps multiline Markdown tables inside one answer option',()=>{
+  expect(splitOptionText('First option\n\nSecond option\n| Item | Value |\n| --- | --- |\n| A | 1 |')).toEqual(['First option','Second option\n| Item | Value |\n| --- | --- |\n| A | 1 |'])
+ })
+})
 describe('mastery states',()=>{
  it('marks untouched questions new',()=>expect(masteryFor([],'q')).toBe('new'))
  it('classifies a single attempt as learning regardless of its result',()=>{expect(masteryFor([a(true,'2026-01-01')],'q')).toBe('learning');expect(masteryFor([a(false,'2026-01-01')],'q')).toBe('learning')})
@@ -25,6 +30,8 @@ describe('LaTeX instructions in AI prompts', () => {
   it('specifies renderer-supported delimiters and complete formula spans in both AI modes', () => {
     for (const mode of ['extract', 'generate'] as const) {
       const prompt = buildAiPrompt([], mode)
+      expect(prompt).toContain('MARKDOWN TABLES')
+      expect(prompt).toContain('Markdown tables in question prompts, answer option text, and explanations')
       expect(prompt).toContain('MATHEMATICAL NOTATION')
       expect(prompt).toContain('Do NOT use dollar delimiters')
       expect(prompt).toContain('Freequiz does not render those delimiters')
