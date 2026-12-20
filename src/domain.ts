@@ -127,9 +127,9 @@ import generatePrompt from './prompts/generate.txt?raw'
 export function splitOptionText(value: string) { return value.split(/\n\s*--- FREEQUIZ OPTION [0-9a-f-]{36} ---\s*\n/gi).map(option => option.trim()).filter(Boolean) }
 export function joinOptionText(options: string[]) {
  let separator: string
- do { separator = \`--- FREEQUIZ OPTION \${crypto.randomUUID()} ---\` }
+ do { separator = '--- FREEQUIZ OPTION ' + crypto.randomUUID() + ' ---' }
  while (options.some(option => option.split('\n').some(line => line.trim() === separator)))
- return options.join(\`\n\n\${separator}\n\n\`)
+ return options.join('\n\n' + separator + '\n\n')
 }
 
 export type AiPromptMode = 'extract' | 'generate'
