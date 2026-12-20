@@ -682,3 +682,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 /* LaTeX content uses the bundled KaTeX assets and remains usable offline. */
 .math-text{overflow-wrap:anywhere}.math-inline{display:inline}.math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.12em 0}.question-title .math-text{font:inherit}.answer-option .math-text{min-width:0}.math-preview{margin:10px 0 18px;padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--panel2);color:var(--text);font-size:13px;line-height:1.7}.math-preview>strong{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px}.math-preview-question{font-size:15px;font-weight:600}.math-preview ol{padding-left:22px;margin:7px 0}.math-preview li{padding:2px 0}.math-preview p{margin:8px 0 0;color:var(--muted)}.math-preview .math-display{font-weight:400}
+
+
+/* Markdown tables in question content and the question editor. */
+.markdown-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.markdown-table-scroll{display:block;max-width:100%;overflow-x:auto;margin:9px 0 12px}
+.markdown-table{display:table;width:max-content;min-width:100%;border-collapse:collapse;font:inherit;font-size:.94em;line-height:1.45}
+.markdown-table-row{display:table-row}
+.markdown-table-cell{display:table-cell;padding:7px 10px;border:1px solid var(--border);vertical-align:top;white-space:normal;min-width:76px}
+.markdown-table-head .markdown-table-cell{background:var(--panel2);font-weight:650;color:var(--text)}
+.markdown-table-scroll .math-display{min-width:0}
+.markdown-editor{display:grid;gap:6px;min-width:0}
+.markdown-editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+.markdown-editor textarea{width:100%;min-width:0;resize:vertical}
+.editor-field{display:grid;gap:6px;min-width:0}
+.math-preview .markdown-table-scroll{margin:8px 0}

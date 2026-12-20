@@ -124,6 +124,14 @@ export function parseImport(raw: unknown): {sections: Section[]; questions: Ques
 import extractPrompt from './prompts/extract.txt?raw'
 import generatePrompt from './prompts/generate.txt?raw'
 
+export function splitOptionText(value: string) { return value.split(/\n\s*--- FREEQUIZ OPTION [0-9a-f-]{36} ---\s*\n/gi).map(option => option.trim()).filter(Boolean) }
+export function joinOptionText(options: string[]) {
+ let separator: string
+ do { separator = '--- FREEQUIZ OPTION ' + crypto.randomUUID() + ' ---' }
+ while (options.some(option => option.split('\n').some(line => line.trim() === separator)))
+ return options.join('\n\n' + separator + '\n\n')
+}
+
 export type AiPromptMode = 'extract' | 'generate'
 export function buildAiPrompt(sections: Section[], mode: AiPromptMode = 'generate', includeSections = true) {
  const hasExistingSections = includeSections && sections.length > 0;
@@ -178,6 +186,12 @@ SECTION FORMAT AND ASSIGNMENT
 - Assign each question to the most specific appropriate existing or newly created section. Only return genuinely new section definitions, include only sections used by at least one question, and ensure every parentId references a valid existing or newly returned section. If all questions fit the existing hierarchy at the appropriate level, return "sections": [].
 - If no existing catalogue is supplied, create a useful hierarchy that reflects the source's examinable topics, including meaningful subsections where the structure and topic depth warrant them. Avoid flattening distinct substantial topics into a few broad sections or creating unnecessary nesting. Include only sections used by at least one question, with stable unique IDs and valid parent relationships.
 - If a question cannot be assigned confidently, use sectionId: null rather than inventing an ID.
+
+MARKDOWN TABLES
+- You may use Markdown tables in question prompts, answer option text, and explanations whenever a table makes the information clearer.
+- Use standard pipe table syntax with a header row and a separator row, for example: | Item | Value | followed by | --- | --- |.
+- Keep each table within the same JSON string and escape JSON characters correctly. Do not use HTML tables or raw HTML.
+- Do not put a Markdown table inside a single line. Use actual newline characters between its rows.
 
 MATHEMATICAL NOTATION
 - Preserve mathematical notation accurately and use only the delimiters supported by Freequiz: \\( ... \\) for inline math and \\[ ... \\] for display equations. Do NOT use dollar delimiters such as $...$ or $$...$$; Freequiz does not render those delimiters.
